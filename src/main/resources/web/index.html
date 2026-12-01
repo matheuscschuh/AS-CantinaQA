@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CantinaQA — Pedidos</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+  <header><span class="marca">CQ</span><span class="selo">LABORATÓRIO DE TESTES · AS</span></header>
+  <section class="intro"><p class="eyebrow">UM PEDIDO. VÁRIAS FORMAS DE TESTAR.</p><h1 id="titulo">CantinaQA</h1><p>Escolha um produto, informe a quantidade e acompanhe o resultado da API.</p></section>
+  <div class="grid"><section class="card">
+    <h2>Novo pedido</h2><p>Pedidos a partir de R$ 50,00 recebem desconto de 10%.</p>
+    <form id="form-pedido" novalidate>
+      <label for="produto">Produto</label><select id="produto" name="produto" disabled><option>Carregando catálogo...</option></select>
+      <div class="estoque">Disponível em estoque: <strong id="estoque">—</strong></div>
+      <label for="quantidade">Quantidade</label><input id="quantidade" name="quantidade" type="number" min="1" max="10" step="1" value="1">
+      <p class="ajuda">De 1 a 10 unidades por pedido, respeitando o estoque.</p>
+      <button id="btn-pedir" type="submit" disabled>Confirmar pedido <span aria-hidden="true">→</span></button>
+    </form>
+    <p id="erro" class="erro" role="alert" hidden></p>
+  </section><section id="painel-resultado" class="card resultado">
+    <p class="eyebrow">RESUMO DO PEDIDO</p><h2>Confira sua compra</h2><p id="vazio">Confirme um pedido para consultar os valores retornados pela API.</p>
+    <div id="resultado" hidden>
+      <p id="mensagem-sucesso" class="sucesso" role="status">Pedido criado com sucesso.</p>
+      <dl><div><dt>Pedido</dt><dd id="pedido-id"></dd></div><div><dt>Subtotal</dt><dd id="subtotal"></dd></div><div><dt>Desconto</dt><dd id="desconto"></dd></div><div class="total"><dt>Total</dt><dd id="total"></dd></div></dl>
+    </div>
+  </section></div>
+  <footer>Projeto didático · Dados em memória · <a href="/api/produtos" target="_blank" rel="noopener">Consultar catálogo na API ↗</a></footer>
+</main></body></html>
