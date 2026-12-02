@@ -1,21 +1,14 @@
 package br.ulbra.cantina;
 
 import br.ulbra.cantina.modelo.Pedido;
-import br.ulbra.cantina.modelo.Produto;
-import br.ulbra.cantina.repositorio.RepositorioCantina;
 import br.ulbra.cantina.repositorio.RepositorioEmMemoria;
 import br.ulbra.cantina.servico.PedidoService;
 import br.ulbra.cantina.servico.RegraException;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.*;
+
 
 public class PedidoIntegracaoTest {
     @Test
