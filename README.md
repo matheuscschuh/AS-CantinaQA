@@ -1,5 +1,28 @@
 # CantinaQA — AS de Qualidade e Testes de Software
 
+## Entrega da AS
+
+**Integrante:** Matheus Schuh
+
+Todos os cenários pedidos no enunciado foram implementados e estão passando.
+
+| Camada | Arquivo | Cenários | Ferramentas |
+| --- | --- | --- | --- |
+| Regra de preço | `src/test/java/br/ulbra/cantina/CalculadoraPrecoTest.java` | U01 | JUnit `@ParameterizedTest` + `@CsvSource` |
+| Service (unitário) | `src/test/java/br/ulbra/cantina/PedidoServiceTest.java` | U02, U03, U04 | JUnit + Mockito |
+| Integração | `src/test/java/br/ulbra/cantina/PedidoIntegracaoTest.java` | I01, I02 | JUnit + `RepositorioEmMemoria` real |
+| API | `postman/AS-CantinaQA.postman_collection.json` | A01, A02, A03, A04 | Postman (scripts `pm.test`) |
+| Tela | `src/test/java/br/ulbra/cantina/PedidoSeleniumTest.java` | S01, S02 | Selenium + `WebDriverWait` |
+
+**Como executar os testes da entrega**
+
+1. Testes Java sem navegador: `.\mvnw.cmd test`
+2. Ligar o servidor (deixar o terminal aberto): `.\mvnw.cmd compile exec:java`
+3. Com o servidor ligado, testes Java + Selenium: `.\mvnw.cmd -Pui test`
+4. Com o servidor ligado (e sem rodar o Selenium ao mesmo tempo), importar a coleção e o ambiente `CantinaQA local` no Postman e executar **Run collection** com 1 iteração.
+
+---
+
 Projeto-base **pronto para executar**: regras de pedido em Java, API HTTP e tela web. O trabalho dos alunos é escrever testes. O código é público; a aplicação roda localmente em cada computador.
 
 - [Enunciado: cenários e entrega](ENUNCIADO.md)
