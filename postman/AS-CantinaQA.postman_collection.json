@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "AS-CantinaQA",
+    "description": "AS de Qualidade e Teste de Software - cenarios A01 a A04 da API CantinaQA. Ordem para o Runner: Health -> Reset -> A01 -> Reset -> A02 -> Reset -> A03 -> Reset -> A04.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Apoio — Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"API disponível\", function () {",
+              "    const corpo = pm.response.json();",
+              "    pm.expect(corpo.status).to.eql(\"UP\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Apoio — Reset",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Dados reiniciados\", function () {",
+              "    pm.expect(pm.response.json().mensagem).to.eql(\"Dados reiniciados.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/reset"
+      }
+    },
+    {
+      "name": "A01 — Listar produtos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// A01 - GET /api/produtos: 200, quatro produtos, campos/tipos e dados do produto 1",
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const produtos = pm.response.json();",
+              "",
+              "pm.test(\"Retorna uma lista com quatro produtos\", function () {",
+              "    pm.expect(produtos).to.be.an(\"array\");",
+              "    pm.expect(produtos).to.have.lengthOf(4);",
+              "});",
+              "",
+              "pm.test(\"Todos os produtos têm os campos com os tipos corretos\", function () {",
+              "    produtos.forEach(function (p) {",
+              "        pm.expect(p).to.have.all.keys(\"id\", \"nome\", \"preco\", \"estoque\");",
+              "        pm.expect(Number.isInteger(p.id)).to.be.true;",
+              "        pm.expect(p.nome).to.be.a(\"string\");",
+              "        pm.expect(p.preco).to.be.a(\"number\");",
+              "        pm.expect(Number.isInteger(p.estoque)).to.be.true;",
+              "    });",
+              "});",
+              "",
+              "pm.test(\"Produto 1 tem os dados iniciais (Suco, 10, estoque 10)\", function () {",
+              "    const suco = produtos.find(function (p) { return p.id === 1; });",
+              "    pm.expect(suco).to.not.be.undefined;",
+              "    pm.expect(suco.nome).to.eql(\"Suco\");",
+              "    pm.expect(suco.preco).to.eql(10);",
+              "    pm.expect(suco.estoque).to.eql(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/produtos"
+      }
+    },
+    {
+      "name": "Apoio — Reset",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/reset"
+      }
+    },
+    {
+      "name": "A02 — Pedido válido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// A02 - POST produto 2, quantidade 3: 201 e valores calculados",
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const pedido = pm.response.json();",
+              "",
+              "pm.test(\"Resposta tem todos os campos obrigatórios\", function () {",
+              "    pm.expect(pedido).to.include.all.keys(\"id\", \"produtoId\", \"quantidade\", \"subtotal\", \"desconto\", \"total\");",
+              "});",
+              "",
+              "pm.test(\"ID é um inteiro positivo\", function () {",
+              "    pm.expect(Number.isInteger(pedido.id)).to.be.true;",
+              "    pm.expect(pedido.id).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"Produto 2 e quantidade 3 (inteiros)\", function () {",
+              "    pm.expect(Number.isInteger(pedido.produtoId)).to.be.true;",
+              "    pm.expect(Number.isInteger(pedido.quantidade)).to.be.true;",
+              "    pm.expect(pedido.produtoId).to.eql(2);",
+              "    pm.expect(pedido.quantidade).to.eql(3);",
+              "});",
+              "",
+              "pm.test(\"Subtotal 60, desconto 6 e total 54 (números)\", function () {",
+              "    pm.expect(pedido.subtotal).to.be.a(\"number\");",
+              "    pm.expect(pedido.desconto).to.be.a(\"number\");",
+              "    pm.expect(pedido.total).to.be.a(\"number\");",
+              "    pm.expect(pedido.subtotal).to.be.closeTo(60, 0.001);",
+              "    pm.expect(pedido.desconto).to.be.closeTo(6, 0.001);",
+              "    pm.expect(pedido.total).to.be.closeTo(54, 0.001);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"produtoId\": 2, \"quantidade\": 3}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/pedidos"
+      }
+    },
+    {
+      "name": "Apoio — Reset",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/reset"
+      }
+    },
+    {
+      "name": "A03 — Quantidade inválida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// A03 - POST produto 1, quantidade 0: 400 e mensagem",
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Mensagem: Quantidade deve estar entre 1 e 10.\", function () {",
+              "    const corpo = pm.response.json();",
+              "    pm.expect(corpo.mensagem).to.be.a(\"string\");",
+              "    pm.expect(corpo.mensagem).to.eql(\"Quantidade deve estar entre 1 e 10.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"produtoId\": 1, \"quantidade\": 0}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/pedidos"
+      }
+    },
+    {
+      "name": "Apoio — Reset",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/api/reset"
+      }
+    },
+    {
+      "name": "A04 — Estoque insuficiente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// A04 - POST produto 3, quantidade 3: 409 e mensagem",
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Mensagem: Estoque insuficiente.\", function () {",
+              "    const corpo = pm.response.json();",
+              "    pm.expect(corpo.mensagem).to.be.a(\"string\");",
+              "    pm.expect(corpo.mensagem).to.eql(\"Estoque insuficiente.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"produtoId\": 3, \"quantidade\": 3}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/pedidos"
+      }
+    }
+  ]
+}
