@@ -68,7 +68,7 @@ class PedidoServiceTest {
         service.criar(2, 3);
 
         //Verify
-        verify(repositorio, times(1)).salvarPedido(2, 3, 60.0, 6.0, 54.0);
-        verify(repositorio, times(1)).atualizarEstoque(2, 2);
+        verify(repositorio).salvarPedido(2, 3, 60.0, 6.0, 54.0);
+        verify(repositorio).atualizarEstoque(2, 2);
     }
 }
